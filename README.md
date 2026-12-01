@@ -1,5 +1,12 @@
 # Chia đội – Tâm Đức
 
+## 🔍 Công khai cách chia đội
+- **Số ngẫu nhiên mật mã:** lấy từ bộ sinh số ngẫu nhiên mật mã (`crypto.getRandomValues`) của máy chủ Cloudflare, loại dùng trong bảo mật, không ai đoán trước được; có loại bỏ sai lệch khi lấy số trong khoảng. ([`randInt`](https://github.com/KeyMagic24711/chia-doi-tam-duc/blob/main/src/index.js#L42-L48))
+- **Xáo trộn Fisher–Yates:** thuật toán đã được kiểm chứng, mỗi người có khả năng vào đội nào cũng như nhau. ([`shuffle`](https://github.com/KeyMagic24711/chia-doi-tam-duc/blob/main/src/index.js#L49-L56))
+- **Chia đều:** đội trưởng được xếp trước; những người còn lại xáo trộn rồi chia sao cho các đội chênh nhau tối đa 1 người; đội nào được thêm 1 người cũng do máy chọn ngẫu nhiên. ([`splitTeams`](https://github.com/KeyMagic24711/chia-doi-tam-duc/blob/main/src/index.js#L210-L229))
+
+Ai biết lập trình đều có thể mở các đoạn code trên để kiểm tra.
+
 Ứng dụng web chia đội / quay số ngẫu nhiên cho sự kiện của Công ty Cổ phần Cung ứng Nhân lực Tâm Đức.
 
 Trang đang chạy: https://event.tamduchanoi.com
