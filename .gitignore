@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.pem
+.DS_Store
+shots/
+yen-tu-2026-room/
+media-src/
+audio-src/
+public/audio/
+public/spin-music.mp3
+public/**/*.mp3

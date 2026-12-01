@@ -1,0 +1,31 @@
+name = "chia-doi"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[durable_objects.bindings]]
+name = "INDEX"
+class_name = "Index"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Index"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/*.txt"]
+fallthrough = true
+
+# Spin music is too large to embed in the worker script (Workers compressed-size limit).
+# Served as a static asset so it stays off the script budget.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
